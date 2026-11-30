@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naman Kaushik · Applied-AI & Backend Engineering Lead</title>
+<meta name="description" content="Naman Kaushik: engineering manager and hands-on applied-AI engineer with 15 years in backend. Production RAG, LLM cost engineering, AI agents and MCP integrations. Open to roles in the EU and UAE.">
+<meta property="og:title" content="Naman Kaushik · Applied-AI & Backend Engineering Lead">
+<meta property="og:description" content="I make LLM features accurate, reliable and cheap enough to run in production. 15 years in backend; cut per-lookup enrichment cost from $0.34 to $0.06.">
+<meta property="og:image" content="https://namankaushik.me/profile.jpg">
+<meta property="og:url" content="https://namankaushik.me/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1A2B'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23F4F6F8' text-anchor='middle'%3ENK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Naman Kaushik","jobTitle":"Engineering Manager, Applied AI","url":"https://namankaushik.me","email":"mailto:namanofficial9189@gmail.com","sameAs":["https://www.linkedin.com/in/naman-kaushik","https://github.com/knaman9189"],"address":{"@type":"PostalAddress","addressLocality":"Noida","addressCountry":"IN"},"knowsAbout":["Retrieval-augmented generation","Large language models","AI agents","Model Context Protocol","Semantic search","Backend engineering"]}
+</script>
+<style>
+:root{
+  --paper:#F4F6F8; --card:#FFFFFF; --ink:#0E1A2B; --ink-2:#44536A; --ink-3:#7A879A;
+  --line:#D9DFE7; --blue:#2350F5; --blue-soft:#E7ECFE; --green:#0F7A55; --green-soft:#E2F3EC; --red:#B4372C;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --wrap:1120px; --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:var(--ink);color:#fff;padding:8px 14px;z-index:99}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(244,246,248,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:700 18px var(--display);text-decoration:none;letter-spacing:-.01em}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--ink-2)}
+.nav ul a:hover{color:var(--ink)}
+.nav .cta{background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500}
+@media(max-width:860px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero .wrap>*{min-width:0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.who b{display:block;font-weight:600;font-size:16px}
+.who span{color:var(--ink-2);font-size:14px}
+.avail{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-weight:500}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
+h1{font:800 clamp(38px,4.6vw,58px)/1.03 var(--display);letter-spacing:-.035em;margin-bottom:22px}
+.lede{font-size:19px;color:var(--ink-2);max-width:34em;margin-bottom:30px}
+.lede strong{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--ink);transition:transform .15s,background .15s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#1C2E47}
+.btn.ghost:hover{background:#fff}
+.btn:active{transform:translateY(1px)}
+
+/* cascade demo */
+.demo{background:var(--ink);color:#DCE3EE;border-radius:20px;padding:22px 22px 18px;font:400 13.5px/1.5 var(--mono);box-shadow:0 30px 60px -30px rgba(14,26,43,.55)}
+.demo-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;font-family:var(--body)}
+.demo-head b{color:#fff;font-weight:600;font-size:15px}
+.demo-head span{color:#8C9AB0;font-size:13px}
+.prompt{background:#16253A;border-radius:10px;padding:10px 12px;margin-bottom:14px;min-height:44px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prompt::before{content:"› ";color:#6F86FF}
+.stages{display:grid;gap:8px}
+.stage{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;background:#122135;border:1px solid #1E3048;transition:background .3s,border-color .3s,opacity .3s;opacity:.55}
+.stage .dot{width:10px;height:10px;border-radius:50%;background:#3A4D68;justify-self:center;transition:background .3s,box-shadow .3s}
+.stage .res{color:#8C9AB0}
+.stage.active{opacity:1;border-color:#3B5BFF;background:#17284A}
+.stage.active .dot{background:#6F86FF;box-shadow:0 0 0 5px rgba(111,134,255,.18)}
+.stage.pass{opacity:1}
+.stage.pass .dot{background:#3DD68C}.stage.pass .res{color:#3DD68C}
+.stage.fail{opacity:1}
+.stage.fail .dot{background:#F2715F}.stage.fail .res{color:#F2715F}
+.stage.skipped{opacity:.3}
+.ledger{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;font-family:var(--body)}
+.ledger div{background:#122135;border-radius:9px;padding:10px 12px}
+.ledger small{display:block;color:#8C9AB0;font-size:12px}
+.ledger output{font:500 18px var(--mono);color:#fff}
+.ledger .save output{color:#3DD68C}
+.demo-foot{margin-top:12px;color:#8C9AB0;font:400 12.5px var(--body)}
+.demo-foot a{color:#B6C3FF}
+
+/* proof strip */
+.proof{padding:30px 0 10px}
+.proof ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof li{padding:22px 18px 22px 0}
+.proof li+li{padding-left:18px;border-left:1px solid var(--line)}
+.proof b{display:block;font:700 30px/1.1 var(--display);letter-spacing:-.02em}
+.proof b.g{color:var(--green)}
+.proof span{display:block;color:var(--ink-2);font-size:14px;margin-top:6px;line-height:1.4}
+
+/* sections */
+section{padding:84px 0 0}
+.sec-head{display:grid;grid-template-columns:280px 1fr;gap:40px;margin-bottom:36px}
+.sec-head h2{font:700 34px/1.1 var(--display);letter-spacing:-.025em}
+.sec-head p{color:var(--ink-2);max-width:40em;padding-top:6px}
+
+/* case studies */
+.cases{display:grid;gap:18px}
+.case{display:grid;grid-template-columns:280px 1fr;gap:40px;padding:30px 0;border-top:1px solid var(--line)}
+.case:first-child{border-top:0;padding-top:0}
+.case .meta{color:var(--ink-3);font-size:14px}
+.case .meta b{display:block;color:var(--ink);font:700 22px/1.2 var(--display);letter-spacing:-.015em;margin-bottom:6px}
+.case .metric{display:inline-block;margin-top:14px;background:var(--green-soft);color:var(--green);font-weight:600;font-size:14px;padding:4px 10px;border-radius:999px}
+.case p{color:var(--ink-2);margin-bottom:12px}
+.case ul{list-style:none;display:grid;gap:8px}
+.case li{padding-left:20px;position:relative}
+.case li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--blue)}
+.case li strong{font-weight:600}
+
+/* projects */
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.repo{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;text-decoration:none;transition:border-color .2s,transform .2s}
+.repo:hover{border-color:var(--ink);transform:translateY(-3px)}
+.repo .name{font:600 15px var(--mono);color:var(--blue);margin-bottom:10px;word-break:break-word}
+.repo h3{font:700 19px/1.25 var(--display);letter-spacing:-.01em;margin-bottom:8px}
+.repo p{color:var(--ink-2);font-size:15px;flex:1}
+.repo .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.repo .tags span{font-size:12.5px;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+.gists{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gist{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border:1px dashed #B9C3D0;border-radius:var(--r);text-decoration:none;transition:background .2s}
+.gist:hover{background:#fff}
+.gist svg{flex:none;margin-top:3px}
+.gist b{display:block;font-weight:600;font-size:15px}
+.gist span{color:var(--ink-2);font-size:14px}
+.more{margin-top:20px;font-size:15px;color:var(--ink-2)}
+.more a{color:var(--blue);font-weight:500}
+
+/* experience */
+.timeline{list-style:none;border-left:2px solid var(--line);margin-left:6px}
+.timeline li{position:relative;padding:0 0 30px 30px}
+.timeline li::before{content:"";position:absolute;left:-8px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink-3)}
+.timeline li.now::before{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.timeline .when{font-size:14px;color:var(--ink-3)}
+.timeline h3{font:700 20px/1.3 var(--display);letter-spacing:-.01em}
+.timeline h3 span{font-weight:500;color:var(--ink-2)}
+.timeline p{color:var(--ink-2);margin-top:6px;max-width:46em}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.principle{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.principle h3{font:700 20px var(--display);letter-spacing:-.01em;margin-bottom:6px}
+.principle p{color:var(--ink-2)}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.quote{padding:26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.quote blockquote{font-size:16.5px;color:var(--ink);margin-bottom:16px}
+.quote cite{font-style:normal;font-size:14px;color:var(--ink-2)}
+.quote cite a{font-weight:600;color:var(--ink);text-decoration:none}
+.quote cite a:hover{text-decoration:underline}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.stack h3{font:600 15px var(--body);margin-bottom:10px}
+.stack ul{list-style:none;color:var(--ink-2);font-size:15px;display:grid;gap:4px}
+
+/* contact */
+.contact{margin:96px 0 0;background:var(--ink);color:#fff;padding:72px 0}
+.contact .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+.contact h2{font:800 clamp(34px,4.4vw,52px)/1.05 var(--display);letter-spacing:-.03em;margin-bottom:18px}
+.contact p{color:#B7C2D3;max-width:32em;margin-bottom:28px}
+.contact .btn.primary{background:#fff;color:var(--ink);border-color:#fff}
+.contact .btn.ghost{color:#fff;border-color:#4A5B75}
+.contact .btn.ghost:hover{background:#16253A}
+.looking{border:1px solid #2A3C57;border-radius:var(--r);padding:22px}
+.looking dt{color:#8C9AB0;font-size:13px;margin-top:14px}
+.looking dt:first-child{margin-top:0}
+.looking dd{color:#fff}
+footer{background:var(--ink);color:#8C9AB0;font-size:14px;padding:0 0 36px}
+footer .wrap{display:flex;justify-content:space-between;border-top:1px solid #22334C;padding-top:22px}
+footer a{color:#B7C2D3}
+
+/* reveal (one quiet entrance for the hero only) */
+.rise{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}.rise.d4{animation-delay:.34s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}.repo,.stage,.stage .dot{transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:960px){
+  .hero .wrap,.contact .wrap{grid-template-columns:1fr}
+  .sec-head,.case{grid-template-columns:1fr;gap:12px}
+  .repos,.gists{grid-template-columns:1fr 1fr}
+  .proof ul{grid-template-columns:repeat(3,1fr)}
+  .proof li:nth-child(4){border-left:0;padding-left:0}
+  .stack{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  body{font-size:16px}
+  .hero{padding-top:36px}
+  .repos,.gists,.principles,.quotes{grid-template-columns:1fr}
+  .proof ul{grid-template-columns:1fr 1fr}
+  .proof li,.proof li+li{padding:16px 12px 16px 0;border-left:0}
+  .proof li:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+  .ledger output{font-size:15px}
+  footer .wrap{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Naman Kaushik</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#open-source">Open source</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#praise">Recommendations</a></li>
+    </ul>
+    <a class="cta" href="mailto:namanofficial9189@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" style="padding-top:56px">
+  <div class="wrap">
+    <div>
+      <div class="who rise">
+        <img src="profile.jpg" alt="Naman Kaushik" width="56" height="56">
+        <div><b>Naman Kaushik</b><span>Engineering Manager, Applied AI · Noida, India · <span class="avail">Open to EU &amp; UAE roles</span></span></div>
+      </div>
+      <h1 class="rise d1">I make LLM features accurate, reliable and cheap enough to ship.</h1>
+      <p class="lede rise d2">15 years in backend engineering, now leading production applied AI at Times Internet: <strong>RAG, entity resolution, AI agents and MCP</strong>. I own products end to end, from requirements and design to systems that hold up under real traffic. My enrichment platform went from <strong>$0.34 to $0.06 per lookup</strong> while getting more accurate.</p>
+      <div class="actions rise d3">
+        <a class="btn primary" href="mailto:namanofficial9189@gmail.com">Start a conversation</a>
+        <a class="btn ghost" href="resume.pdf" download>Download résumé</a>
+        <a class="btn ghost" href="https://github.com/knaman9189" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <figure class="demo rise d4" aria-label="Animated example of an LLM cost cascade">
+      <div class="demo-head"><b>How I cut LLM spend</b><span>live cascade, simulated</span></div>
+      <div class="prompt" id="prompt">Summarise this support ticket in two lines</div>
+      <div class="stages" id="stages">
+        <div class="stage" data-k="cache"><span class="dot"></span><span>Semantic cache</span><span class="res">waiting</span></div>
+        <div class="stage" data-k="cheap"><span class="dot"></span><span>Small model · $0.15/M</span><span class="res">waiting</span></div>
+        <div class="stage" data-k="gate"><span class="dot"></span><span>Quality gate</span><span class="res">waiting</span></div>
+        <div class="stage" data-k="premium"><span class="dot"></span><span>Premium model · $10/M</span><span class="res">waiting</span></div>
+      </div>
+      <div class="ledger">
+        <div><small>This request</small><output id="cost">$0.0000</output></div>
+        <div><small>Premium-only</small><output id="base">$0.0000</output></div>
+        <div class="save"><small>Saved so far</small><output id="saved">0%</output></div>
+      </div>
+      <figcaption class="demo-foot">Same pattern as my open-source <a href="https://github.com/knaman9189/llm-cost-router">llm-cost-router</a>: cheap first, check the answer, escalate only when needed.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="proof">
+  <div class="wrap">
+    <ul>
+      <li><b>15 yrs</b><span>backend engineering, now leading applied AI</span></li>
+      <li><b class="g" data-count="82" data-suffix="%">82%</b><span>lower cost per enrichment lookup ($0.34 → $0.06)</span></li>
+      <li><b data-count="4250" data-sep>4,250</b><span>tools across 162 MCP servers in an internal directory I built</span></li>
+      <li><b data-count="69">69</b><span>sources in one event-driven crawling pipeline</span></li>
+      <li><b>Millions</b><span>of CRM records a day through ~10k OEM rules at CarDekho</span></li>
+    </ul>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <p>Systems I designed and shipped, and the outcomes they produced. Most of my work is internal platforms, so the open-source projects below show the same patterns in code you can read.</p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <div class="meta"><b>Company &amp; people intelligence platform</b>Times Internet · ET B2B<br><span class="metric">−82% cost per lookup</span></div>
+        <div>
+          <p>A platform that turns scattered public data into clean company and people profiles, used across ET B2B products through REST APIs.</p>
+          <ul>
+            <li><strong>Cost-tiered enrichment cascade:</strong> deterministic matching and caching first, paid providers and LLMs only for the uncertain minority. $0.34 → $0.06 per lookup.</li>
+            <li><strong>LLM-as-judge entity resolution</strong> for ambiguous duplicates and classification, behind confidence thresholds.</li>
+            <li><strong>RAG and semantic search</strong> over Solr and MongoDB, with a multi-provider LLM layer that falls back automatically.</li>
+            <li><strong>69-source event-driven crawler</strong> with hash-based change detection, per-domain rate limits and idempotent retries.</li>
+            <li><strong>Internal MCP tooling directory</strong> (~4,250 tools, 162 servers) so agentic workflows can query internal data safely.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="case">
+        <div class="meta"><b>In-house AI media tooling</b>Times Internet<br><span class="metric">replaced paid SaaS</span></div>
+        <div>
+          <p>Tools that let teams stop paying per-image and per-page for third-party services.</p>
+          <ul>
+            <li><strong>Python image service</strong> as an alternative to Cutout.pro, TinyPNG and HCTI: AI background removal, compression and HTML-to-image.</li>
+            <li><strong>PSD-to-HTML pipeline</strong> that turns designs into Twig templates.</li>
+            <li><strong>Wix-style in-page site editor</strong> for building and editing pages without developers.</li>
+            <li><strong>LinkedIn ad lead sync</strong> that pulls campaign leads into the platform automatically.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="case">
+        <div class="meta"><b>Lead CRM &amp; OEM rule engine</b>CarDekho<br><span class="metric">millions of records / day</span></div>
+        <div>
+          <p>Engineering manager for the new-car lead CRM that routes buyer leads to dealers and car makers.</p>
+          <ul>
+            <li><strong>Custom rule builder</strong> that let car makers (OEMs) define their own lead-routing rules.</li>
+            <li><strong>Queue-based processing</strong> of about 10k OEM rules against millions of records every day.</li>
+            <li>High-concurrency lead distribution on Node.js, Solr and MongoDB.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="case">
+        <div class="meta"><b>TechGig platform backend</b>Times Internet · TechGig &amp; SpeedHire</div>
+        <div>
+          <p>Owned the backend behind TechGig, a large developer community and hiring platform.</p>
+          <ul>
+            <li>Complete backend and admin panels for <strong>webinars, hackathons and coding contests</strong>.</li>
+            <li>Three-tier API platform with Solr-based reporting, and a WebRTC tool for live online interviews.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="open-source">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Open source</h2>
+      <p>Small, readable versions of problems I solve at work. Each one runs offline without API keys, ships with tests and documents its trade-offs honestly.</p>
+    </div>
+    <div class="repos">
+      <a class="repo" href="https://github.com/knaman9189/llm-cost-router" rel="noopener">
+        <span class="name">llm-cost-router</span>
+        <h3>Cut LLM API spend without losing quality</h3>
+        <p>OpenAI-compatible proxy: cheap-to-premium model cascade, quality gates, exact and semantic caching, provider fallback and a cost ledger.</p>
+        <div class="tags"><span>FastAPI</span><span>cost engineering</span><span>caching</span></div>
+      </a>
+      <a class="repo" href="https://github.com/knaman9189/production-rag-kit" rel="noopener">
+        <span class="name">production-rag-kit</span>
+        <h3>RAG that cites its sources or says “I don’t know”</h3>
+        <p>Hybrid BM25 + vector retrieval with rank fusion, a grounding check, enforced citations and an eval harness.</p>
+        <div class="tags"><span>RAG</span><span>hybrid search</span><span>evals</span></div>
+      </a>
+      <a class="repo" href="https://github.com/knaman9189/openapi-mcp-bridge" rel="noopener">
+        <span class="name">openapi-mcp-bridge</span>
+        <h3>Make any API usable by AI agents</h3>
+        <p>Turns an OpenAPI spec into an MCP server with read-only mode, tag filters, auth from the environment and input validation.</p>
+        <div class="tags"><span>MCP</span><span>agents</span><span>security</span></div>
+      </a>
+      <a class="repo" href="https://github.com/knaman9189/ai-document-extractor" rel="noopener">
+        <span class="name">ai-document-extractor</span>
+        <h3>Invoices to validated, trustworthy data</h3>
+        <p>Extraction with business-rule checks, a hallucination guard, a self-repair loop, duplicate detection and a human-review queue.</p>
+        <div class="tags"><span>LLM extraction</span><span>validation</span></div>
+      </a>
+      <a class="repo" href="https://github.com/knaman9189/lead-enrichment-pipeline" rel="noopener">
+        <span class="name">lead-enrichment-pipeline</span>
+        <h3>Dedupe and enrich leads at a fraction of the cost</h3>
+        <p>Entity resolution first, free website data next, paid providers only for the gaps. Per-field provenance and budget caps.</p>
+        <div class="tags"><span>entity resolution</span><span>data pipelines</span></div>
+      </a>
+      <a class="repo" href="https://github.com/knaman9189/ai-support-agent" rel="noopener">
+        <span class="name">ai-support-agent</span>
+        <h3>Support automation with guardrails in code</h3>
+        <p>Answers from your help centre with citations, refunds only within policy, redacts PII, blocks prompt injection and hands off to humans.</p>
+        <div class="tags"><span>AI agents</span><span>guardrails</span><span>evals</span></div>
+      </a>
+    </div>
+    <div class="gists">
+      <a class="gist" href="https://gist.github.com/knaman9189/fd92e0106ae30d01d616e73e3208ffae" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><div><b>Code: LLM cost cascade</b><span>the routing loop, ~50 lines</span></div></a>
+      <a class="gist" href="https://gist.github.com/knaman9189/05dd5307648af2433d8a541914f27f20" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><div><b>Code: hybrid RAG retrieval</b><span>rank fusion + coverage check</span></div></a>
+      <a class="gist" href="https://gist.github.com/knaman9189/993fd9a6e87922c178b56dbdf47866e5" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><div><b>Code: safe MCP tool calls</b><span>validating agent input</span></div></a>
+    </div>
+    <p class="more">More on <a href="https://github.com/knaman9189" rel="noopener">github.com/knaman9189</a>.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <p>From search-driven products and high-traffic platforms to leading applied AI. The backend years are why the AI systems hold up.</p>
+    </div>
+    <ol class="timeline">
+      <li class="now"><div class="when">Apr 2024 – now</div><h3>Engineering Manager <span>· Times Internet (ET B2B, TechGig)</span></h3><p>Lead applied-AI and data-intelligence platforms end to end: requirements, design, HTML prototypes and scalable production systems. RAG, semantic search, LLM-as-judge, MCP tooling and the enrichment cascade.</p></li>
+      <li><div class="when">Mar 2022 – Mar 2024</div><h3>Senior Lead Backend Engineer <span>· Times Internet</span></h3><p>Backend lead for ET B2B and TechGig. Built the event-driven crawling and enrichment pipelines that became the intelligence platform.</p></li>
+      <li><div class="when">May 2021 – Mar 2022</div><h3>Engineering Manager <span>· CarDekho</span></h3><p>Led the new-car lead CRM: OEM rule builder, queue-based processing of ~10k rules over millions of records a day.</p></li>
+      <li><div class="when">Nov 2017 – Apr 2021</div><h3>Manager <span>· Times Internet (TechGig, SpeedHire)</span></h3><p>Owned the TechGig backend and admin panels (webinars, hackathons, contests), a three-tier API platform and a WebRTC interview tool.</p></li>
+      <li><div class="when">2016 – 2017</div><h3>Senior Software Engineer <span>· Hughes Systique (Adobe Social)</span></h3><p>Backend for Adobe Social, including a high-volume Gnip social-data integration.</p></li>
+      <li><div class="when">2011 – 2016</div><h3>Earlier <span>· Gaadi, Makaan, Snera, Adlift</span></h3><p>Search-driven products on Elasticsearch and Solr, property search, CMS platforms, mobile APIs and payment integrations.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How I work</h2>
+      <p>What teams get when they hire me.</p>
+    </div>
+    <div class="principles">
+      <div class="principle"><h3>Evaluate before you demo</h3><p>Retrieval quality and model output are measured against real cases. If it isn't evaluated, it isn't done.</p></div>
+      <div class="principle"><h3>Cost is a design constraint</h3><p>Cheap checks first, caching everywhere, and the LLM only where it earns its place. Accuracy up, spend bounded.</p></div>
+      <div class="principle"><h3>Guardrails live in code</h3><p>Permissions, limits and policies are enforced by the system, not by a prompt asking the model nicely.</p></div>
+      <div class="principle"><h3>Own the whole path</h3><p>Requirements, data model, API, retrieval, the LLM layer and production. I'd rather own it end to end than hand off at the seams.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="praise">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What colleagues say</h2>
+      <p>From LinkedIn recommendations.</p>
+    </div>
+    <div class="quotes">
+      <figure class="quote"><blockquote>“Naman is an excellent developer. He is very methodical about following software development principles, and has implemented multiple crucial features of the CarDekho site and backend products. He analyses requirements from multiple angles and brings options to the table so an optimised decision can be debated and implemented. A great team player who mentors peers and juniors.”</blockquote><cite><a href="https://www.linkedin.com/in/swetank-mishra-86ab854/" rel="noopener">Swetank Mishra</a> · SDM at Amazon · managed Naman directly</cite></figure>
+      <figure class="quote"><blockquote>“Naman has a good understanding of the app-development market and is adept at identifying new technologies to solve problems. He manages client relationships with perfection; his calm approach never lets the client be anxious about the work, and he is very accurate in following deadlines.”</blockquote><cite><a href="https://www.linkedin.com/in/100rabhsharma/" rel="noopener">Saurabh Kumar</a> · AI Engineer · worked on the same team</cite></figure>
+      <figure class="quote"><blockquote>“Naman is a quick learner and understands the project very quickly. In challenging times, Naman always stood up, took responsibility and delivered.”</blockquote><cite><a href="https://www.linkedin.com/in/deepak-totlani-a62428106/" rel="noopener">Deepak Totlani</a> · Lead Test Engineer, ex-Accenture · same team</cite></figure>
+      <figure class="quote"><blockquote>“Naman is smart-working and goal-oriented. He puts 100% effort into completing tasks on time and is highly result-oriented. With his proven potential and adaptation to changing technology, he has always performed well.”</blockquote><cite><a href="https://www.linkedin.com/in/sonujangra/" rel="noopener">Sonu Jangra</a> · Technical Architect · same team</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Stack</h2>
+      <p>What I reach for, roughly in order of how often.</p>
+    </div>
+    <div class="stack">
+      <div><h3>AI &amp; LLMs</h3><ul><li>RAG, hybrid &amp; vector search</li><li>LLM-as-judge, evals</li><li>AI agents, MCP</li><li>OpenAI, Gemini, Vertex AI</li><li>Multi-provider fallback</li></ul></div>
+      <div><h3>Backend</h3><ul><li>Python, FastAPI</li><li>Node.js, TypeScript</li><li>REST &amp; event-driven APIs</li><li>Queues, caching</li><li>PHP / Laravel</li></ul></div>
+      <div><h3>Data &amp; search</h3><ul><li>Elasticsearch, Solr</li><li>PostgreSQL, MySQL</li><li>MongoDB, Redis</li><li>Entity resolution</li><li>Crawling pipelines</li></ul></div>
+      <div><h3>Platform &amp; leadership</h3><ul><li>AWS, GCP, Docker</li><li>Monitoring, cost control</li><li>Hiring &amp; mentoring</li><li>Architecture reviews</li><li>End-to-end delivery</li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Building something with LLMs that has to work in production?</h2>
+      <p>I'm open to senior applied-AI, backend and engineering-manager roles in the EU and UAE (relocation or remote), and to short consulting projects on RAG quality, LLM cost and AI integrations. Email is the fastest way to reach me.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:namanofficial9189@gmail.com">namanofficial9189@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/naman-kaushik" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="resume.pdf" download>Résumé (PDF)</a>
+      </div>
+    </div>
+    <dl class="looking">
+      <dt>Roles</dt><dd>Engineering Manager, Staff / Lead Engineer, Applied-AI or LLM Engineer</dd>
+      <dt>Locations</dt><dd>Germany, Netherlands, Nordics, wider EU, Dubai / UAE, or remote</dd>
+      <dt>Visa</dt><dd>Based in India; eligible for the EU Blue Card and the Dutch highly skilled migrant route</dd>
+      <dt>Education</dt><dd>B.Tech, Information Technology, G.B.T.U. (2011)</dd>
+    </dl>
+  </div>
+</section>
+<footer>
+  <div class="wrap"><span>© 2026 Naman Kaushik</span><span><a href="https://github.com/knaman9189" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/naman-kaushik" rel="noopener">LinkedIn</a></span></div>
+</footer>
+
+<script>
+(() => {
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Count-up for proof numbers, once, when they come into view.
+  const nums = document.querySelectorAll('[data-count]');
+  const fmt = (n, el) => (el.hasAttribute('data-sep') ? n.toLocaleString('en-US') : n) + (el.dataset.suffix || '');
+  if (!reduce && 'IntersectionObserver' in window) {
+    nums.forEach(el => el.textContent = fmt(0, el));
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, t0 = performance.now();
+      const tick = t => { const p = Math.min(1, (t - t0) / 1100), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        el.textContent = fmt(v, el); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }), {threshold:.25});
+    nums.forEach(el => io.observe(el));
+  }
+
+  // Cascade demo: cycles through example requests.
+  const scenarios = [
+    {q:'Summarise this support ticket in two lines', path:{cache:'miss', cheap:'answered', gate:'pass'}, cost:.00009, base:.0061},
+    {q:'Extract vendor, total and due date from this invoice', path:{cache:'miss', cheap:'answered', gate:'pass'}, cost:.00014, base:.0094},
+    {q:'Summarise this support ticket in 2 lines', path:{cache:'hit · $0'}, cost:0, base:.0061},
+    {q:'Draft a contract clause covering data residency in the EU', path:{cache:'miss', cheap:'answered', gate:'fail: hedging', premium:'answered'}, cost:.0127, base:.0118},
+    {q:'Classify this lead: company size, industry, country', path:{cache:'miss', cheap:'answered', gate:'pass'}, cost:.00006, base:.0042},
+  ];
+  const stages = [...document.querySelectorAll('.stage')];
+  const $ = id => document.getElementById(id);
+  let spent = 0, baseline = 0, i = 0;
+  const money = v => '$' + v.toFixed(4);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  function reset() { stages.forEach(s => { s.className = 'stage'; s.querySelector('.res').textContent = 'waiting'; }); }
+  function setStage(k, cls, text) { const s = stages.find(x => x.dataset.k === k); s.className = 'stage ' + cls; s.querySelector('.res').textContent = text; }
+
+  async function run() {
+    while (true) {
+      const sc = scenarios[i++ % scenarios.length];
+      reset(); $('prompt').textContent = sc.q; $('cost').textContent = money(0); $('base').textContent = money(sc.base);
+      await sleep(700);
+      for (const k of ['cache','cheap','gate','premium']) {
+        const res = sc.path[k];
+        if (!res) { setStage(k, 'skipped', 'skipped'); continue; }
+        setStage(k, 'active', '…'); await sleep(650);
+        const bad = res === 'miss' || res.startsWith('fail');
+        setStage(k, bad ? 'fail' : 'pass', res);
+        if (k === 'cheap' || k === 'premium') $('cost').textContent = money(k === 'premium' ? sc.cost : Math.min(sc.cost, .0002));
+        await sleep(350);
+      }
+      $('cost').textContent = money(sc.cost);
+      spent += sc.cost; baseline += sc.base;
+      $('saved').textContent = Math.round((1 - spent / baseline) * 100) + '%';
+      await sleep(2200);
+    }
+  }
+  if (reduce) {
+    const sc = scenarios[0]; $('prompt').textContent = sc.q;
+    setStage('cache','fail','miss'); setStage('cheap','pass','answered'); setStage('gate','pass','pass'); setStage('premium','skipped','skipped');
+    $('cost').textContent = money(sc.cost); $('base').textContent = money(sc.base); $('saved').textContent = '98%';
+  } else { run(); }
+})();
+</script>
+</body>
+</html>
