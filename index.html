@@ -183,6 +183,21 @@ footer{background:var(--ink);color:#8C9AB0;font-size:14px;padding:0 0 36px}
 footer .wrap{display:flex;justify-content:space-between;border-top:1px solid #22334C;padding-top:22px}
 footer a{color:#B7C2D3}
 
+
+/* problems solved */
+.solved{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.solve{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s}
+.solve:hover{border-color:var(--ink);transform:translateY(-3px)}
+.solve h3{font:700 19px/1.25 var(--display);letter-spacing:-.01em}
+.solve dl{display:grid;gap:10px;font-size:15px;flex:1}
+.solve dt{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.solve dt.p{color:var(--red)}
+.solve dd{color:var(--ink-2);margin-top:2px}
+.solve .out{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.solve .out b{font:800 28px/1 var(--display);letter-spacing:-.02em;color:var(--green)}
+.solve .out span{color:var(--ink-2);font-size:14px}
+.solve .where{font-size:13px;color:var(--ink-3)}
+
 /* reveal (one quiet entrance for the hero only) */
 .rise{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
 .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}.rise.d4{animation-delay:.34s}
@@ -192,7 +207,7 @@ footer a{color:#B7C2D3}
 @media(max-width:960px){
   .hero .wrap,.contact .wrap{grid-template-columns:1fr}
   .sec-head,.case{grid-template-columns:1fr;gap:12px}
-  .repos,.gists{grid-template-columns:1fr 1fr}
+  .repos,.gists,.solved{grid-template-columns:1fr 1fr}
   .proof ul{grid-template-columns:repeat(3,1fr)}
   .proof li:nth-child(4){border-left:0;padding-left:0}
   .stack{grid-template-columns:1fr 1fr}
@@ -200,7 +215,7 @@ footer a{color:#B7C2D3}
 @media(max-width:620px){
   body{font-size:16px}
   .hero{padding-top:36px}
-  .repos,.gists,.principles,.quotes{grid-template-columns:1fr}
+  .repos,.gists,.principles,.quotes,.solved{grid-template-columns:1fr}
   .proof ul{grid-template-columns:1fr 1fr}
   .proof li,.proof li+li{padding:16px 12px 16px 0;border-left:0}
   .proof li:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
@@ -224,6 +239,7 @@ footer a{color:#B7C2D3}
   <div class="wrap">
     <a class="brand" href="#top">Naman Kaushik</a>
     <ul>
+      <li><a href="#solved">Problems solved</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#open-source">Open source</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -275,11 +291,70 @@ footer a{color:#B7C2D3}
       <li><b>15 yrs</b><span>backend engineering, now leading applied AI</span></li>
       <li><b class="g" data-count="82" data-suffix="%">82%</b><span>lower cost per enrichment lookup ($0.34 → $0.06)</span></li>
       <li><b data-count="4250" data-sep>4,250</b><span>tools across 162 MCP servers in an internal directory I built</span></li>
-      <li><b data-count="69">69</b><span>sources in one event-driven crawling pipeline</span></li>
+      <li><b class="g">60%→3%</b><span>false company merges after LLM-as-judge entity resolution</span></li>
       <li><b>Millions</b><span>of CRM records a day through ~10k OEM rules at CarDekho</span></li>
     </ul>
   </div>
 </div>
+
+<section id="solved">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Problems I've solved</h2>
+      <p>The problem, what I did about it, and what changed. Each of these ran in production under real traffic.</p>
+    </div>
+    <div class="solved">
+      <article class="solve">
+        <div><h3>Data enrichment was too expensive</h3><div class="where">Times Internet · ET B2B</div></div>
+        <dl>
+          <div><dt class="p">Problem</dt><dd>Every company lookup hit paid data providers and LLMs, costing $0.34 a lookup at scale.</dd></div>
+          <div><dt>What I did</dt><dd>Designed a cost-tiered cascade: deterministic matching and caching first, paid providers and LLMs only for the uncertain minority, with fallback between providers.</dd></div>
+        </dl>
+        <div class="out"><b>−82%</b><span>$0.34 → $0.06 per lookup</span></div>
+      </article>
+      <article class="solve">
+        <div><h3>Duplicate companies polluted the data</h3><div class="where">Times Internet · 69-portal crawler</div></div>
+        <dl>
+          <div><dt class="p">Problem</dt><dd>The same company arrived from 69 sources under different names; rule-based matching merged the wrong ones 60% of the time.</dd></div>
+          <div><dt>What I did</dt><dd>Built LLM-as-judge entity resolution behind confidence thresholds, so only ambiguous pairs reach the model and every decision is auditable.</dd></div>
+        </dl>
+        <div class="out"><b>60% → 3%</b><span>false merges</span></div>
+      </article>
+      <article class="solve">
+        <div><h3>AI agents could not reach internal data safely</h3><div class="where">Times Internet</div></div>
+        <dl>
+          <div><dt class="p">Problem</dt><dd>Teams wanted agents to query internal systems, but each integration was hand-built and access was hard to control.</dd></div>
+          <div><dt>What I did</dt><dd>Built an internal MCP tooling directory with validated inputs and scoped access, so agentic workflows reuse one governed catalogue.</dd></div>
+        </dl>
+        <div class="out"><b>4,250</b><span>tools across 162 MCP servers</span></div>
+      </article>
+      <article class="solve">
+        <div><h3>LLM features failed when one provider did</h3><div class="where">Times Internet</div></div>
+        <dl>
+          <div><dt class="p">Problem</dt><dd>A slow or failing model provider took AI features down with it, and RAG answers could not always be trusted.</dd></div>
+          <div><dt>What I did</dt><dd>Shipped a multi-provider LLM layer with automatic fallback, plus RAG and semantic/vector search with evaluation built in.</dd></div>
+        </dl>
+        <div class="out"><b>Auto</b><span>failover across LLM providers</span></div>
+      </article>
+      <article class="solve">
+        <div><h3>Paying per image and per page to SaaS</h3><div class="where">Times Internet</div></div>
+        <dl>
+          <div><dt class="p">Problem</dt><dd>Content teams paid Cutout.pro, TinyPNG and HCTI per use, and every landing page needed a developer.</dd></div>
+          <div><dt>What I did</dt><dd>Built an in-house Python image service (background removal, compression, HTML-to-image), a PSD-to-Twig pipeline and a Wix-style page editor.</dd></div>
+        </dl>
+        <div class="out"><b>In-house</b><span>paid SaaS tools replaced</span></div>
+      </article>
+      <article class="solve">
+        <div><h3>Car makers needed their own lead routing</h3><div class="where">CarDekho · Engineering Manager</div></div>
+        <dl>
+          <div><dt class="p">Problem</dt><dd>Each OEM wanted custom rules for distributing buyer leads, and every change needed engineering time.</dd></div>
+          <div><dt>What I did</dt><dd>Led a team of 4 to build a self-serve rule builder and queue-based processing that evaluates rules against every incoming lead.</dd></div>
+        </dl>
+        <div class="out"><b>~10k rules</b><span>over millions of records a day</span></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section id="work">
   <div class="wrap">
