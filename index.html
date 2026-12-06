@@ -94,7 +94,7 @@ h1{font:800 clamp(38px,4.6vw,58px)/1.03 var(--display);letter-spacing:-.035em;ma
 
 /* proof strip */
 .proof{padding:30px 0 10px}
-.proof ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .proof li{padding:22px 18px 22px 0}
 .proof li+li{padding-left:18px;border-left:1px solid var(--line)}
 .proof b{display:block;font:700 30px/1.1 var(--display);letter-spacing:-.02em}
@@ -184,19 +184,28 @@ footer .wrap{display:flex;justify-content:space-between;border-top:1px solid #22
 footer a{color:#B7C2D3}
 
 
+.more-repos{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;margin-top:22px}
+.more-repos li{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.more-repos a{font:600 14px var(--mono);color:var(--blue);text-decoration:none}
+.more-repos a:hover{text-decoration:underline}
+.more-repos span{color:var(--ink-2)}
+/* scroll reveal: only when JS adds .js, so content is visible without JS */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 /* problems solved */
 .solved{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .solve{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s}
 .solve:hover{border-color:var(--ink);transform:translateY(-3px)}
 .solve h3{font:700 19px/1.25 var(--display);letter-spacing:-.01em}
-.solve dl{display:grid;gap:10px;font-size:15px;flex:1}
+.solve dl{display:grid;gap:8px;font-size:15px}
 .solve dt{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
 .solve dt.p{color:var(--red)}
 .solve dd{color:var(--ink-2);margin-top:2px}
-.solve .out{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.solve .out b{font:800 28px/1 var(--display);letter-spacing:-.02em;color:var(--green)}
+.solve .out{display:flex;flex-direction:column;gap:4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.solve .out b{font:800 36px/1 var(--display);letter-spacing:-.02em;color:var(--green)}
 .solve .out span{color:var(--ink-2);font-size:14px}
-.solve .where{font-size:13px;color:var(--ink-3)}
+.solve .where{font-size:13px;color:var(--ink-3);margin-top:auto}
 
 /* reveal (one quiet entrance for the hero only) */
 .rise{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
@@ -215,7 +224,7 @@ footer a{color:#B7C2D3}
 @media(max-width:620px){
   body{font-size:16px}
   .hero{padding-top:36px}
-  .repos,.gists,.principles,.quotes,.solved{grid-template-columns:1fr}
+  .repos,.gists,.principles,.quotes,.solved,.more-repos{grid-template-columns:1fr}
   .proof ul{grid-template-columns:1fr 1fr}
   .proof li,.proof li+li{padding:16px 12px 16px 0;border-left:0}
   .proof li:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
@@ -239,11 +248,10 @@ footer a{color:#B7C2D3}
   <div class="wrap">
     <a class="brand" href="#top">Naman Kaushik</a>
     <ul>
-      <li><a href="#solved">Problems solved</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#open-source">Open source</a></li>
+      <li><a href="#solved">Results</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#praise">Recommendations</a></li>
+      <li><a href="#open-source">Open source</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="cta" href="mailto:namanofficial9189@gmail.com">Email me</a>
   </div>
@@ -292,236 +300,144 @@ footer a{color:#B7C2D3}
       <li><b class="g" data-count="82" data-suffix="%">82%</b><span>lower cost per enrichment lookup ($0.34 → $0.06)</span></li>
       <li><b data-count="4250" data-sep>4,250</b><span>tools across 162 MCP servers in an internal directory I built</span></li>
       <li><b class="g">60%→3%</b><span>false company merges after LLM-as-judge entity resolution</span></li>
-      <li><b>Millions</b><span>of CRM records a day through ~10k OEM rules at CarDekho</span></li>
     </ul>
   </div>
 </div>
 
 <section id="solved">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Problems I've solved</h2>
-      <p>The problem, what I did about it, and what changed. Each of these ran in production under real traffic.</p>
+    <div class="sec-head reveal">
+      <h2>Results</h2>
+      <p>Problems I owned, what I did, and what changed. All in production.</p>
     </div>
     <div class="solved">
-      <article class="solve">
-        <div><h3>Data enrichment was too expensive</h3><div class="where">Times Internet · ET B2B</div></div>
+      <article class="solve reveal">
+        <div class="out"><b data-count="82" data-prefix="−" data-suffix="%">−82%</b><span>$0.34 → $0.06 per lookup</span></div>
+        <h3>Cut data-enrichment cost</h3>
         <dl>
-          <div><dt class="p">Problem</dt><dd>Every company lookup hit paid data providers and LLMs, costing $0.34 a lookup at scale.</dd></div>
-          <div><dt>What I did</dt><dd>Designed a cost-tiered cascade: deterministic matching and caching first, paid providers and LLMs only for the uncertain minority, with fallback between providers.</dd></div>
+          <div><dt class="p">Problem</dt><dd>Every lookup hit paid providers and LLMs.</dd></div>
+          <div><dt>Fix</dt><dd>Cost-tiered cascade: matching and caching first, paid calls only for uncertain records.</dd></div>
         </dl>
-        <div class="out"><b>−82%</b><span>$0.34 → $0.06 per lookup</span></div>
+        <div class="where">Times Internet · ET B2B</div>
       </article>
-      <article class="solve">
-        <div><h3>Duplicate companies polluted the data</h3><div class="where">Times Internet · 69-portal crawler</div></div>
+      <article class="solve reveal">
+        <div class="out"><b>60%→3%</b><span>false company merges</span></div>
+        <h3>Fixed duplicate company records</h3>
         <dl>
-          <div><dt class="p">Problem</dt><dd>The same company arrived from 69 sources under different names; rule-based matching merged the wrong ones 60% of the time.</dd></div>
-          <div><dt>What I did</dt><dd>Built LLM-as-judge entity resolution behind confidence thresholds, so only ambiguous pairs reach the model and every decision is auditable.</dd></div>
+          <div><dt class="p">Problem</dt><dd>Rule matching merged the wrong companies.</dd></div>
+          <div><dt>Fix</dt><dd>LLM-as-judge entity resolution behind confidence thresholds.</dd></div>
         </dl>
-        <div class="out"><b>60% → 3%</b><span>false merges</span></div>
+        <div class="where">Times Internet · 69-portal crawler</div>
       </article>
-      <article class="solve">
-        <div><h3>AI agents could not reach internal data safely</h3><div class="where">Times Internet</div></div>
+      <article class="solve reveal">
+        <div class="out"><b data-count="4250" data-sep>4,250</b><span>tools across 162 MCP servers</span></div>
+        <h3>Gave AI agents safe access to data</h3>
         <dl>
-          <div><dt class="p">Problem</dt><dd>Teams wanted agents to query internal systems, but each integration was hand-built and access was hard to control.</dd></div>
-          <div><dt>What I did</dt><dd>Built an internal MCP tooling directory with validated inputs and scoped access, so agentic workflows reuse one governed catalogue.</dd></div>
+          <div><dt class="p">Problem</dt><dd>Every agent integration was hand-built.</dd></div>
+          <div><dt>Fix</dt><dd>One governed MCP directory with validated inputs and scoped access.</dd></div>
         </dl>
-        <div class="out"><b>4,250</b><span>tools across 162 MCP servers</span></div>
+        <div class="where">Times Internet</div>
       </article>
-      <article class="solve">
-        <div><h3>LLM features failed when one provider did</h3><div class="where">Times Internet</div></div>
-        <dl>
-          <div><dt class="p">Problem</dt><dd>A slow or failing model provider took AI features down with it, and RAG answers could not always be trusted.</dd></div>
-          <div><dt>What I did</dt><dd>Shipped a multi-provider LLM layer with automatic fallback, plus RAG and semantic/vector search with evaluation built in.</dd></div>
-        </dl>
+      <article class="solve reveal">
         <div class="out"><b>Auto</b><span>failover across LLM providers</span></div>
-      </article>
-      <article class="solve">
-        <div><h3>Paying per image and per page to SaaS</h3><div class="where">Times Internet</div></div>
+        <h3>Kept AI features up</h3>
         <dl>
-          <div><dt class="p">Problem</dt><dd>Content teams paid Cutout.pro, TinyPNG and HCTI per use, and every landing page needed a developer.</dd></div>
-          <div><dt>What I did</dt><dd>Built an in-house Python image service (background removal, compression, HTML-to-image), a PSD-to-Twig pipeline and a Wix-style page editor.</dd></div>
+          <div><dt class="p">Problem</dt><dd>One slow provider took features down.</dd></div>
+          <div><dt>Fix</dt><dd>Multi-provider LLM layer with fallback, plus evaluated RAG.</dd></div>
         </dl>
-        <div class="out"><b>In-house</b><span>paid SaaS tools replaced</span></div>
+        <div class="where">Times Internet</div>
       </article>
-      <article class="solve">
-        <div><h3>Car makers needed their own lead routing</h3><div class="where">CarDekho · Engineering Manager</div></div>
+      <article class="solve reveal">
+        <div class="out"><b>In-house</b><span>replaced paid SaaS tools</span></div>
+        <h3>Stopped paying per image and page</h3>
         <dl>
-          <div><dt class="p">Problem</dt><dd>Each OEM wanted custom rules for distributing buyer leads, and every change needed engineering time.</dd></div>
-          <div><dt>What I did</dt><dd>Led a team of 4 to build a self-serve rule builder and queue-based processing that evaluates rules against every incoming lead.</dd></div>
+          <div><dt class="p">Problem</dt><dd>Per-use fees for Cutout.pro, TinyPNG and HCTI.</dd></div>
+          <div><dt>Fix</dt><dd>Python image service, PSD-to-Twig pipeline and a page editor.</dd></div>
         </dl>
-        <div class="out"><b>~10k rules</b><span>over millions of records a day</span></div>
+        <div class="where">Times Internet</div>
+      </article>
+      <article class="solve reveal">
+        <div class="out"><b data-count="10" data-prefix="~" data-suffix="k">~10k</b><span>OEM rules over millions of records a day</span></div>
+        <h3>Self-serve lead routing for car makers</h3>
+        <dl>
+          <div><dt class="p">Problem</dt><dd>Every OEM rule change needed engineers.</dd></div>
+          <div><dt>Fix</dt><dd>Rule builder plus queue-based processing.</dd></div>
+        </dl>
+        <div class="where">CarDekho · team of 4</div>
       </article>
     </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Selected work</h2>
-      <p>Systems I designed and shipped, and the outcomes they produced. Most of my work is internal platforms, so the open-source projects below show the same patterns in code you can read.</p>
-    </div>
-    <div class="cases">
-      <article class="case">
-        <div class="meta"><b>Company &amp; people intelligence platform</b>Times Internet · ET B2B<br><span class="metric">−82% cost per lookup</span></div>
-        <div>
-          <p>A platform that turns scattered public data into clean company and people profiles, used across ET B2B products through REST APIs.</p>
-          <ul>
-            <li><strong>Cost-tiered enrichment cascade:</strong> deterministic matching and caching first, paid providers and LLMs only for the uncertain minority. $0.34 → $0.06 per lookup.</li>
-            <li><strong>LLM-as-judge entity resolution</strong> for ambiguous duplicates and classification, behind confidence thresholds.</li>
-            <li><strong>RAG and semantic search</strong> over Solr and MongoDB, with a multi-provider LLM layer that falls back automatically.</li>
-            <li><strong>69-source event-driven crawler</strong> with hash-based change detection, per-domain rate limits and idempotent retries.</li>
-            <li><strong>Internal MCP tooling directory</strong> (~4,250 tools, 162 servers) so agentic workflows can query internal data safely.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="case">
-        <div class="meta"><b>In-house AI media tooling</b>Times Internet<br><span class="metric">replaced paid SaaS</span></div>
-        <div>
-          <p>Tools that let teams stop paying per-image and per-page for third-party services.</p>
-          <ul>
-            <li><strong>Python image service</strong> as an alternative to Cutout.pro, TinyPNG and HCTI: AI background removal, compression and HTML-to-image.</li>
-            <li><strong>PSD-to-HTML pipeline</strong> that turns designs into Twig templates.</li>
-            <li><strong>Wix-style in-page site editor</strong> for building and editing pages without developers.</li>
-            <li><strong>LinkedIn ad lead sync</strong> that pulls campaign leads into the platform automatically.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="case">
-        <div class="meta"><b>Lead CRM &amp; OEM rule engine</b>CarDekho<br><span class="metric">millions of records / day</span></div>
-        <div>
-          <p>Engineering manager for the new-car lead CRM that routes buyer leads to dealers and car makers.</p>
-          <ul>
-            <li><strong>Custom rule builder</strong> that let car makers (OEMs) define their own lead-routing rules.</li>
-            <li><strong>Queue-based processing</strong> of about 10k OEM rules against millions of records every day.</li>
-            <li>High-concurrency lead distribution on Node.js, Solr and MongoDB.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="case">
-        <div class="meta"><b>TechGig platform backend</b>Times Internet · TechGig &amp; SpeedHire</div>
-        <div>
-          <p>Owned the backend behind TechGig, a large developer community and hiring platform.</p>
-          <ul>
-            <li>Complete backend and admin panels for <strong>webinars, hackathons and coding contests</strong>.</li>
-            <li>Three-tier API platform with Solr-based reporting, and a WebRTC tool for live online interviews.</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="open-source">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Open source</h2>
-      <p>Small, readable versions of problems I solve at work. Each one runs offline without API keys, ships with tests and documents its trade-offs honestly.</p>
-    </div>
-    <div class="repos">
-      <a class="repo" href="https://github.com/knaman9189/llm-cost-router" rel="noopener">
-        <span class="name">llm-cost-router</span>
-        <h3>Cut LLM API spend without losing quality</h3>
-        <p>OpenAI-compatible proxy: cheap-to-premium model cascade, quality gates, exact and semantic caching, provider fallback and a cost ledger.</p>
-        <div class="tags"><span>FastAPI</span><span>cost engineering</span><span>caching</span></div>
-      </a>
-      <a class="repo" href="https://github.com/knaman9189/production-rag-kit" rel="noopener">
-        <span class="name">production-rag-kit</span>
-        <h3>RAG that cites its sources or says “I don’t know”</h3>
-        <p>Hybrid BM25 + vector retrieval with rank fusion, a grounding check, enforced citations and an eval harness.</p>
-        <div class="tags"><span>RAG</span><span>hybrid search</span><span>evals</span></div>
-      </a>
-      <a class="repo" href="https://github.com/knaman9189/openapi-mcp-bridge" rel="noopener">
-        <span class="name">openapi-mcp-bridge</span>
-        <h3>Make any API usable by AI agents</h3>
-        <p>Turns an OpenAPI spec into an MCP server with read-only mode, tag filters, auth from the environment and input validation.</p>
-        <div class="tags"><span>MCP</span><span>agents</span><span>security</span></div>
-      </a>
-      <a class="repo" href="https://github.com/knaman9189/ai-document-extractor" rel="noopener">
-        <span class="name">ai-document-extractor</span>
-        <h3>Invoices to validated, trustworthy data</h3>
-        <p>Extraction with business-rule checks, a hallucination guard, a self-repair loop, duplicate detection and a human-review queue.</p>
-        <div class="tags"><span>LLM extraction</span><span>validation</span></div>
-      </a>
-      <a class="repo" href="https://github.com/knaman9189/lead-enrichment-pipeline" rel="noopener">
-        <span class="name">lead-enrichment-pipeline</span>
-        <h3>Dedupe and enrich leads at a fraction of the cost</h3>
-        <p>Entity resolution first, free website data next, paid providers only for the gaps. Per-field provenance and budget caps.</p>
-        <div class="tags"><span>entity resolution</span><span>data pipelines</span></div>
-      </a>
-      <a class="repo" href="https://github.com/knaman9189/ai-support-agent" rel="noopener">
-        <span class="name">ai-support-agent</span>
-        <h3>Support automation with guardrails in code</h3>
-        <p>Answers from your help centre with citations, refunds only within policy, redacts PII, blocks prompt injection and hands off to humans.</p>
-        <div class="tags"><span>AI agents</span><span>guardrails</span><span>evals</span></div>
-      </a>
-      <a class="repo" href="https://github.com/knaman9189/ai-engineering-lab" rel="noopener">
-        <span class="name">ai-engineering-lab</span>
-        <h3>Catch prompt and model regressions in CI</h3>
-        <p>Small applied-AI projects. Starts with llm-eval-ci: golden sets, a rubric judge and cost tracking, with a CI gate that blocks a PR when answers get worse.</p>
-        <div class="tags"><span>evals</span><span>CI</span><span>testing</span></div>
-      </a>
-    </div>
-    <div class="gists">
-      <a class="gist" href="https://gist.github.com/knaman9189/fd92e0106ae30d01d616e73e3208ffae" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><div><b>Code: LLM cost cascade</b><span>the routing loop, ~50 lines</span></div></a>
-      <a class="gist" href="https://gist.github.com/knaman9189/05dd5307648af2433d8a541914f27f20" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><div><b>Code: hybrid RAG retrieval</b><span>rank fusion + coverage check</span></div></a>
-      <a class="gist" href="https://gist.github.com/knaman9189/993fd9a6e87922c178b56dbdf47866e5" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><div><b>Code: safe MCP tool calls</b><span>validating agent input</span></div></a>
-    </div>
-    <p class="more">More on <a href="https://github.com/knaman9189" rel="noopener">github.com/knaman9189</a>.</p>
   </div>
 </section>
 
 <section id="experience">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2>Experience</h2>
       <p>From search-driven products and high-traffic platforms to leading applied AI. The backend years are why the AI systems hold up.</p>
     </div>
     <ol class="timeline">
-      <li class="now"><div class="when">Apr 2024 – now</div><h3>Engineering Manager <span>· Times Internet (ET B2B, TechGig)</span></h3><p>Lead applied-AI and data-intelligence platforms end to end: requirements, design, HTML prototypes and scalable production systems. RAG, semantic search, LLM-as-judge, MCP tooling and the enrichment cascade.</p></li>
-      <li><div class="when">Mar 2022 – Mar 2024</div><h3>Senior Lead Backend Engineer <span>· Times Internet</span></h3><p>Backend lead for ET B2B and TechGig. Built the event-driven crawling and enrichment pipelines that became the intelligence platform.</p></li>
-      <li><div class="when">May 2021 – Mar 2022</div><h3>Engineering Manager <span>· CarDekho</span></h3><p>Led the new-car lead CRM: OEM rule builder, queue-based processing of ~10k rules over millions of records a day.</p></li>
-      <li><div class="when">Nov 2017 – Apr 2021</div><h3>Manager <span>· Times Internet (TechGig, SpeedHire)</span></h3><p>Owned the TechGig backend and admin panels (webinars, hackathons, contests), a three-tier API platform and a WebRTC interview tool.</p></li>
-      <li><div class="when">2016 – 2017</div><h3>Senior Software Engineer <span>· Hughes Systique (Adobe Social)</span></h3><p>Backend for Adobe Social, including a high-volume Gnip social-data integration.</p></li>
-      <li><div class="when">2011 – 2016</div><h3>Earlier <span>· Gaadi, Makaan, Snera, Adlift</span></h3><p>Search-driven products on Elasticsearch and Solr, property search, CMS platforms, mobile APIs and payment integrations.</p></li>
+      <li class="now reveal"><div class="when">Apr 2024 – now</div><h3>Engineering Manager <span>· Times Internet (ET B2B, TechGig)</span></h3><p>Lead applied-AI and data-intelligence platforms end to end: requirements, design, HTML prototypes and scalable production systems. RAG, semantic search, LLM-as-judge, MCP tooling and the enrichment cascade.</p></li>
+      <li class="reveal"><div class="when">Mar 2022 – Mar 2024</div><h3>Senior Lead Backend Engineer <span>· Times Internet</span></h3><p>Backend lead for ET B2B and TechGig. Built the event-driven crawling and enrichment pipelines that became the intelligence platform.</p></li>
+      <li class="reveal"><div class="when">May 2021 – Mar 2022</div><h3>Engineering Manager <span>· CarDekho</span></h3><p>Led the new-car lead CRM: OEM rule builder, queue-based processing of ~10k rules over millions of records a day.</p></li>
+      <li class="reveal"><div class="when">Nov 2017 – Apr 2021</div><h3>Manager <span>· Times Internet (TechGig, SpeedHire)</span></h3><p>Owned the TechGig backend and admin panels (webinars, hackathons, contests), a three-tier API platform and a WebRTC interview tool.</p></li>
+      <li class="reveal"><div class="when">2016 – 2017</div><h3>Senior Software Engineer <span>· Hughes Systique (Adobe Social)</span></h3><p>Backend for Adobe Social, including a high-volume Gnip social-data integration.</p></li>
+      <li class="reveal"><div class="when">2011 – 2016</div><h3>Earlier <span>· Gaadi, Makaan, Snera, Adlift</span></h3><p>Search-driven products on Elasticsearch and Solr, property search, CMS platforms, mobile APIs and payment integrations.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="approach">
+<section id="open-source">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>How I work</h2>
-      <p>What teams get when they hire me.</p>
+    <div class="sec-head reveal">
+      <h2>Open source</h2>
+      <p>Readable versions of what I build at work. Each runs offline, ships with tests and documents its trade-offs.</p>
     </div>
-    <div class="principles">
-      <div class="principle"><h3>Evaluate before you demo</h3><p>Retrieval quality and model output are measured against real cases. If it isn't evaluated, it isn't done.</p></div>
-      <div class="principle"><h3>Cost is a design constraint</h3><p>Cheap checks first, caching everywhere, and the LLM only where it earns its place. Accuracy up, spend bounded.</p></div>
-      <div class="principle"><h3>Guardrails live in code</h3><p>Permissions, limits and policies are enforced by the system, not by a prompt asking the model nicely.</p></div>
-      <div class="principle"><h3>Own the whole path</h3><p>Requirements, data model, API, retrieval, the LLM layer and production. I'd rather own it end to end than hand off at the seams.</p></div>
+    <div class="repos">
+      <a class="repo reveal" href="https://github.com/knaman9189/llm-cost-router" rel="noopener">
+        <span class="name">llm-cost-router</span>
+        <h3>Cut LLM API spend without losing quality</h3>
+        <p>OpenAI-compatible proxy: cheap-to-premium model cascade, quality gates, exact and semantic caching, provider fallback and a cost ledger.</p>
+        <div class="tags"><span>FastAPI</span><span>cost engineering</span><span>caching</span></div>
+      </a>
+      <a class="repo reveal" href="https://github.com/knaman9189/production-rag-kit" rel="noopener">
+        <span class="name">production-rag-kit</span>
+        <h3>RAG that cites its sources or says “I don’t know”</h3>
+        <p>Hybrid BM25 + vector retrieval with rank fusion, a grounding check, enforced citations and an eval harness.</p>
+        <div class="tags"><span>RAG</span><span>hybrid search</span><span>evals</span></div>
+      </a>
+      <a class="repo reveal" href="https://github.com/knaman9189/openapi-mcp-bridge" rel="noopener">
+        <span class="name">openapi-mcp-bridge</span>
+        <h3>Make any API usable by AI agents</h3>
+        <p>Turns an OpenAPI spec into an MCP server with read-only mode, tag filters, auth from the environment and input validation.</p>
+        <div class="tags"><span>MCP</span><span>agents</span><span>security</span></div>
+      </a>
     </div>
+    <ul class="more-repos">
+      <li><a href="https://github.com/knaman9189/ai-engineering-lab" rel="noopener">ai-engineering-lab</a><span>LLM eval CI gate</span></li>
+      <li><a href="https://github.com/knaman9189/ai-support-agent" rel="noopener">ai-support-agent</a><span>support agent with guardrails</span></li>
+      <li><a href="https://github.com/knaman9189/ai-document-extractor" rel="noopener">ai-document-extractor</a><span>invoices to validated data</span></li>
+      <li><a href="https://github.com/knaman9189/lead-enrichment-pipeline" rel="noopener">lead-enrichment-pipeline</a><span>cost-tiered lead enrichment</span></li>
+    </ul>
+    <p class="more">More on <a href="https://github.com/knaman9189" rel="noopener">github.com/knaman9189</a>.</p>
   </div>
 </section>
 
 <section id="praise">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2>What colleagues say</h2>
       <p>From LinkedIn recommendations.</p>
     </div>
     <div class="quotes">
-      <figure class="quote"><blockquote>“Naman is an excellent developer. He is very methodical about following software development principles, and has implemented multiple crucial features of the CarDekho site and backend products. He analyses requirements from multiple angles and brings options to the table so an optimised decision can be debated and implemented. A great team player who mentors peers and juniors.”</blockquote><cite><a href="https://www.linkedin.com/in/swetank-mishra-86ab854/" rel="noopener">Swetank Mishra</a> · SDM at Amazon · managed Naman directly</cite></figure>
-      <figure class="quote"><blockquote>“Naman has a good understanding of the app-development market and is adept at identifying new technologies to solve problems. He manages client relationships with perfection; his calm approach never lets the client be anxious about the work, and he is very accurate in following deadlines.”</blockquote><cite><a href="https://www.linkedin.com/in/100rabhsharma/" rel="noopener">Saurabh Kumar</a> · AI Engineer · worked on the same team</cite></figure>
-      <figure class="quote"><blockquote>“Naman is a quick learner and understands the project very quickly. In challenging times, Naman always stood up, took responsibility and delivered.”</blockquote><cite><a href="https://www.linkedin.com/in/deepak-totlani-a62428106/" rel="noopener">Deepak Totlani</a> · Lead Test Engineer, ex-Accenture · same team</cite></figure>
-      <figure class="quote"><blockquote>“Naman is smart-working and goal-oriented. He puts 100% effort into completing tasks on time and is highly result-oriented. With his proven potential and adaptation to changing technology, he has always performed well.”</blockquote><cite><a href="https://www.linkedin.com/in/sonujangra/" rel="noopener">Sonu Jangra</a> · Technical Architect · same team</cite></figure>
+      <figure class="quote reveal"><blockquote>“Naman is an excellent developer. He is very methodical about following software development principles, and has implemented multiple crucial features of the CarDekho site and backend products. He analyses requirements from multiple angles and brings options to the table so an optimised decision can be debated and implemented. A great team player who mentors peers and juniors.”</blockquote><cite><a href="https://www.linkedin.com/in/swetank-mishra-86ab854/" rel="noopener">Swetank Mishra</a> · SDM at Amazon · managed Naman directly</cite></figure>
+      <figure class="quote reveal"><blockquote>“Naman has a good understanding of the app-development market and is adept at identifying new technologies to solve problems. He manages client relationships with perfection; his calm approach never lets the client be anxious about the work, and he is very accurate in following deadlines.”</blockquote><cite><a href="https://www.linkedin.com/in/100rabhsharma/" rel="noopener">Saurabh Kumar</a> · AI Engineer · worked on the same team</cite></figure>
     </div>
   </div>
 </section>
 
 <section id="stack">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2>Stack</h2>
       <p>What I reach for, roughly in order of how often.</p>
     </div>
@@ -566,9 +482,21 @@ footer a{color:#B7C2D3}
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Reveal sections and cards once as they scroll into view (staggered within a grid).
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    const rio = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return; rio.unobserve(e.target);
+      const sibs = [...e.target.parentElement.children].filter(n => n.classList.contains('reveal'));
+      e.target.style.transitionDelay = Math.min(sibs.indexOf(e.target), 5) * 70 + 'ms';
+      e.target.classList.add('in');
+    }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(el => rio.observe(el));
+  }
+
   // Count-up for proof numbers, once, when they come into view.
   const nums = document.querySelectorAll('[data-count]');
-  const fmt = (n, el) => (el.hasAttribute('data-sep') ? n.toLocaleString('en-US') : n) + (el.dataset.suffix || '');
+  const fmt = (n, el) => (el.dataset.prefix || '') + (el.hasAttribute('data-sep') ? n.toLocaleString('en-US') : n) + (el.dataset.suffix || '');
   if (!reduce && 'IntersectionObserver' in window) {
     nums.forEach(el => el.textContent = fmt(0, el));
     const io = new IntersectionObserver(entries => entries.forEach(e => {
